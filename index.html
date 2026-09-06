@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOCKBACK</title>
+  <meta name="description" content="Mini app macOS pour remettre le Dock en bas et relancer le Dock.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">macOS utility</p>
+      <h1 id="title">DOCKBACK</h1>
+      <p class="lead">Une app minuscule pour remettre le Dock en bas de l'ecran, puis relancer le Dock.</p>
+      <div class="actions">
+        <a class="button primary" href="../DockBottom.app/Contents/MacOS/DockBottom">Voir l'executable</a>
+        <a class="button" href="../dockbottom.sh">Voir le script</a>
+        <a class="button" href="https://github.com/bizc0m/DOCKBACK">Depot GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Commande embarquee</h2>
+      <pre><code>current=$(defaults read com.apple.dock orientation 2&gt;/dev/null || true)
+if [ "$current" = "left" ]; then
+  defaults write com.apple.dock orientation -string "bottom"
+else
+  defaults write com.apple.dock orientation -string "bottom"
+fi
+killall Dock</code></pre>
+    </section>
+
+    <section class="grid">
+      <div>
+        <h2>Effet</h2>
+        <p>DOCKBACK ecrit l'orientation bottom dans les preferences du Dock et relance le processus Dock.</p>
+      </div>
+      <div>
+        <h2>Limite</h2>
+        <p>L'app n'est pas signee ni notarisee. macOS peut demander une ouverture manuelle par clic droit.</p>
+      </div>
+      <div>
+        <h2>Verification</h2>
+        <p>Le bundle, le plist et l'executable sont verifies. Le test runtime reste volontaire.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
